@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#050 Selenium Demo — Intermediate</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header>
+<svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="36" height="26" rx="3" fill="none" stroke="#4ade80" stroke-width="3"/><path d="M6 15h36" stroke="#4ade80" stroke-width="3"/><circle cx="11" cy="11.5" r="1.8" fill="#f87171"/><circle cx="17" cy="11.5" r="1.8" fill="#facc15"/><path d="M13 27l6-5-6-5M23 29h10" stroke="#4ade80" stroke-width="3" fill="none"/><path d="M16 42h16" stroke="#4ade80" stroke-width="3"/></svg>
+<div><h1><span class="num">#050</span> Selenium Demo</h1><small>Browser-automation steps, simulated safely in this page</small></div>
+<span class="badge">Intermediate</span></header>
+<div class="sim">SIMULATION — this is not real Selenium and it does not automate any real browser or third-party site. Steps run against the built-in mock page below. The equivalent real Python Selenium code is in the README and generated live under “Python equivalent”.</div>
+<div id="msg" role="alert"></div>
+<main>
+<section class="panel"><h2>Mock web page under test (built-in)</h2>
+<div id="mock">
+<div class="bar" id="mockUrl">mock://demo-shop/login</div>
+<h3 id="mockTitle">Demo Shop — Sign in</h3>
+<div id="loginBox">
+<label for="username">Username</label><input id="username" placeholder="try: admin">
+<label for="password">Password</label><input id="password" type="password" placeholder="try: demo123">
+<button id="loginBtn" type="button">Sign in</button>
+<p class="err" id="loginError"></p>
+</div>
+<div id="appBox" hidden>
+<p class="ok" id="welcome">Welcome, admin</p>
+<label for="searchBox">Search products</label><input id="searchBox" placeholder="e.g. keyboard">
+<button id="searchBtn" type="button">Search</button>
+<button id="logoutBtn" type="button" style="background:#64748b">Log out</button>
+<ul id="results"></ul><p id="resultCount"></p>
+</div>
+</div>
+<h2 style="margin-top:16px">Run log</h2><div id="log"><span class="i">Ready. Pick a scenario or build your own steps, then press Run.</span></div>
+</section>
+<section>
+<div class="panel"><h2>Test scenario</h2>
+<label>Preset scenario</label>
+<select id="preset">
+<option value="login-ok">Login succeeds with correct credentials</option>
+<option value="login-bad">Login fails with wrong password (assert error)</option>
+<option value="search">Login, then search products</option>
+<option value="custom">My saved custom steps</option>
+</select>
+<div class="row"><div><label>Step speed</label><select id="speed"><option value="700">Slow (watch it)</option><option value="250" selected>Normal</option><option value="40">Fast</option></select></div></div>
+<button id="runBtn"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="vertical-align:-1px"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg> Run test</button><button class="ghost" id="resetBtn">Reset mock page</button>
+<ol id="steps"></ol><div class="empty" id="stepsEmpty" hidden>No steps yet — add one below.</div>
+<p id="summary" aria-live="polite"></p>
+</div>
+<div class="panel" style="margin-top:16px"><h2>Add your own step</h2>
+<div class="row">
+<div><label>Action</label><select id="aAction"><option value="find">find element</option><option value="type">type into</option><option value="click">click</option><option value="assertText">assert text contains</option><option value="assertVisible">assert visible</option><option value="wait">wait (ms in value)</option></select></div>
+<div><label>CSS selector (inside mock)</label><input id="aSelector" placeholder="#username"></div>
+<div><label>Value / expected text</label><input id="aValue" placeholder="admin"></div>
+</div>
+<button id="addBtn">Add step</button><button class="ghost" id="clearBtn">Clear steps</button>
+<small style="display:block;margin-top:6px;color:#86efac">Selectors you can use: #username, #password, #loginBtn, #loginError, #welcome, #searchBox, #searchBtn, #results, #resultCount</small>
+</div>
+<div class="panel" style="margin-top:16px"><h2>Python equivalent (real Selenium)</h2>
+<pre id="py"></pre><button class="ghost" id="copyPy">Copy Python code</button></div>
+</section>
+</main>
+<footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script></body></html>
